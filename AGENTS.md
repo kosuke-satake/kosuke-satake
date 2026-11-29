@@ -8,7 +8,7 @@ here. This repository is managed directly by the GitHub thread for the personal 
 
 - Purpose: the first page a visitor (a recruiter, a collaborator, a user of an app) sees for the main account.
 - Order of the page: Robotics, Web, Apps, Sandbox, Activity. Robotics leads; the apps and the sandbox are summaries
-  that point to their organizations (`kosuke-apps`, `kosuke-sandbox`), which are the main place for them.
+  that point to their organizations (`tinylevers`, `kosuke-sandbox`), which are the main place for them.
 - Out of scope: visitor counters, badges, and any image or script served by a third party. Every graphic is either
   generated here or taken from our own repositories and sites.
 
@@ -28,16 +28,18 @@ here. This repository is managed directly by the GitHub thread for the personal 
   - English only, no personal data (no e-mail address, phone number or home address, no local paths).
   - Link only to repositories in publishable shape. `go2-w_ws` is left out until its local paths are fixed and it has a
     licence.
-  - Held apps are not named in lists. App icons come from `kosuke-apps/.github` (our own repository).
+  - Held apps are not named in lists. App icons come from `tinylevers/.github` (our own repository).
   - The templates are described as supporting multiple languages (i18n), not as English and Japanese only.
 - The page keeps itself current. `.github/workflows/refresh.yml` runs every day (and on a push, and by hand from the
   Actions tab) and rebuilds three things from live data: the apps grid between the `apps:start` and `apps:end` markers
-  of `README.md` (read from the organization page `kosuke-apps/.github`, `profile/README.md`: its order, names and
+  of `README.md` (read from the organization page `tinylevers/.github`, `profile/README.md`: its order, names and
   icons; apps in `HIDDEN` are skipped), `dashboard-*` (GitHub statistics) and `rover-roadmap-*` (the rover's README).
   It then checks that every link and image opens. If any step fails nothing is committed and the page keeps its last
   good version; GitHub e-mails the owner about the failed run.
-- Never edit the apps grid by hand; change the organization page, or `data/taglines.json` for the short line under an
-  icon (without an entry the line is the start of the repository description).
+- Never edit the apps grid or the sentence above it (`apps-intro` markers) by hand; change the organization page, or
+  `data/taglines.json` for the short line under an icon (without an entry the line is the start of the repository
+  description). The organization's login is one constant, `APPS_ORG` in `scripts/make_dashboard.py`; the organization's
+  display name is read from GitHub.
 - By hand only: the Robotics and Web text, the Sandbox sentence, and the demo screenshots (they need macOS and Chrome:
   run `scripts/capture_demos.sh` when a demo changes).
 - Name, bio, status and the six pinned repositories are profile settings, not files. The user changes them in the

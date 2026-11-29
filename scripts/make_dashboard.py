@@ -27,9 +27,11 @@ import urllib.request
 from html import escape
 from pathlib import Path
 
-OWNERS = ("kosuke-satake", "kosuke-apps")
-SKIP_REPOS = {"kosuke-apps/.github", "kosuke-satake/.github"}
-HIDDEN = {"kosuke-apps/SpellBar"}
+# The apps organization. If it is renamed, this is the one line to change (and the links in README.md follow by themselves).
+APPS_ORG = "tinylevers"
+OWNERS = ("kosuke-satake", APPS_ORG)
+SKIP_REPOS = {f"{APPS_ORG}/.github", "kosuke-satake/.github"}
+HIDDEN = {f"{APPS_ORG}/SpellBar"}
 # Pushed by bots or by this very workflow, so "recently updated" would always list them first.
 EXCLUDED_FROM_RECENT = {"kosuke-satake/kosuke-satake", "kosuke-satake/kosuke-satake.github.io"}
 
@@ -133,7 +135,7 @@ def public_repos() -> list[dict]:
 
 def area_of(full_name: str) -> str | None:
     owner, name = full_name.split("/")
-    if owner == "kosuke-apps":
+    if owner == APPS_ORG:
         return "Apps"
     if name in ROBOTICS:
         return "Robotics"

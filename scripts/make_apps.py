@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Fill the apps grid of the profile README from the apps organization.
 
-The profile page of the organization (kosuke-apps/.github, profile/README.md) is the one place that keeps the list of
-apps: their order, names and icons. This script reads it, drops the apps in HIDDEN, takes a short line for each app
+The profile page of the organization (its .github repository, profile/README.md) is the one place that keeps the list
+of apps: their order, names and icons. This script reads it, drops the apps in HIDDEN, takes a short line for each app
 (data/taglines.json, else the start of the repository description) and rewrites the block between the markers
-<!-- apps:start --> and <!-- apps:end --> in README.md. Standard library only.
+<!-- apps:start --> and <!-- apps:end --> in README.md. The sentence that links to the organization (its display name
+and address) sits between <!-- apps-intro:start --> and <!-- apps-intro:end -->. Standard library only.
 
 A renamed or added app therefore appears here by itself once the organization page lists it. The script stops without
 writing when the organization page cannot be read, lists no app, or names a repository that is not public, so a broken
@@ -21,20 +22,25 @@ import urllib.request
 from html import escape
 from pathlib import Path
 
-from make_dashboard import HIDDEN, api
+from make_dashboard import APPS_ORG, HIDDEN, api
 
-ORG = "kosuke-apps"
+ORG = APPS_ORG
+# Earlier names of the organization. Its page may still link to them for a while; every link and image written to
+# README.md uses ORG, because a freed name can be claimed by anyone and then serve its own files.
+OLD_ORGS = ("kosuke-apps",)
+NAMES = "|".join(re.escape(name) for name in (ORG, *OLD_ORGS))
 SOURCE = f"https://raw.githubusercontent.com/{ORG}/.github/main/profile/README.md"
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 TAGLINES = ROOT / "data" / "taglines.json"
 START, END = "<!-- apps:start -->", "<!-- apps:end -->"
+INTRO_START, INTRO_END = "<!-- apps-intro:start -->", "<!-- apps-intro:end -->"
 COLUMNS = 3
 MAX_LINE = 60
 
 # One app row of the organization page: the icon cell that links to the repository.
 ROW = re.compile(
-    rf'<td[^>]*>\s*<a href="https://github\.com/{ORG}/(?P<name>[A-Za-z0-9._-]+)">\s*'
+    rf'<td[^>]*>\s*<a href="https://github\.com/(?:{NAMES})/(?P<name>[A-Za-z0-9._-]+)">\s*'
     r'<img src="(?P<icon>[^"]+/icons/[^"]+)"'
 )
 
@@ -50,7 +56,8 @@ def listed_apps() -> list[tuple[str, str]]:
         text = response.read().decode("utf-8")
     apps: list[tuple[str, str]] = []
     for match in ROW.finditer(text):
-        item = (match["name"], match["icon"])
+        icon = re.sub(rf"/(?:{NAMES})/", f"/{ORG}/", match["icon"])
+        item = (match["name"], icon)
         if item[0] not in [name for name, _ in apps]:
             apps.append(item)
     return apps
@@ -81,6 +88,21 @@ def grid(cells: list[str]) -> str:
     return "<table>\n" + "\n".join(rows) + "\n</table>"
 
 
+def replace_block(text: str, start: str, end: str, body: str) -> str:
+    if text.count(start) != 1 or text.count(end) != 1 or text.index(start) > text.index(end):
+        fail(f"README.md needs exactly one {start} and one {end} marker, in that order")
+    head, rest = text.split(start)
+    _, tail = rest.split(end)
+    return f"{head}{start}\n{body}\n{end}{tail}"
+
+
+def intro(display_name: str) -> str:
+    return (
+        "Small, single-purpose apps for iPhone and Mac. The organization is the main place for them: details, downloads,\n"
+        f"privacy notes and releases. Check [{display_name}](https://github.com/{ORG})."
+    )
+
+
 def main() -> int:
     apps = [(n, i) for n, i in listed_apps() if f"{ORG}/{n}" not in HIDDEN]
     if not apps:
@@ -105,12 +127,13 @@ def main() -> int:
     if not cells:
         fail("every listed app is archived; leaving README.md as it is")
 
+    try:
+        display_name = api(f"/orgs/{ORG}").get("name") or ORG
+    except urllib.error.HTTPError as error:
+        fail(f"the organization {ORG} answers {error.code}")
     text = README.read_text(encoding="utf-8")
-    if text.count(START) != 1 or text.count(END) != 1 or text.index(START) > text.index(END):
-        fail("README.md needs exactly one apps:start and one apps:end marker, in that order")
-    head, rest = text.split(START)
-    _, tail = rest.split(END)
-    updated = f"{head}{START}\n{grid(cells)}\n{END}{tail}"
+    updated = replace_block(text, START, END, grid(cells))
+    updated = replace_block(updated, INTRO_START, INTRO_END, intro(display_name))
     if updated == text:
         print("make_apps: README.md is already current")
     else:

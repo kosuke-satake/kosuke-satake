@@ -50,20 +50,22 @@ Two open-source website templates that support multiple languages. Open a demo t
 
 ## Apps
 
-Small, single-purpose apps for iPhone and Mac. The organization is the main place for them: details, downloads, privacy
-notes and releases. Check [Kosuke Apps](https://github.com/kosuke-apps).
+<!-- apps-intro:start -->
+Small, single-purpose apps for iPhone and Mac. The organization is the main place for them: details, downloads,
+privacy notes and releases. Check [Kosuke Apps](https://github.com/tinylevers).
+<!-- apps-intro:end -->
 
 <!-- apps:start -->
 <table>
   <tr>
-    <td width="33%" align="center" valign="top"><a href="https://github.com/kosuke-apps/Routeline"><img src="https://raw.githubusercontent.com/kosuke-apps/.github/main/profile/assets/icons/routeline.png" width="56" alt="Routeline"><br><b>Routeline</b></a><br><sub>Madison buses, live</sub></td>
-    <td width="33%" align="center" valign="top"><a href="https://github.com/kosuke-apps/Kitbag"><img src="https://raw.githubusercontent.com/kosuke-apps/.github/main/profile/assets/icons/kitbag.png" width="56" alt="Kitbag"><br><b>Kitbag</b></a><br><sub>A student's day in one app</sub></td>
-    <td width="33%" align="center" valign="top"><a href="https://github.com/kosuke-apps/Mantissa"><img src="https://raw.githubusercontent.com/kosuke-apps/.github/main/profile/assets/icons/mantissa.png" width="56" alt="Mantissa"><br><b>Mantissa</b></a><br><sub>Exact maths, offline</sub></td>
+    <td width="33%" align="center" valign="top"><a href="https://github.com/tinylevers/Routeline"><img src="https://raw.githubusercontent.com/tinylevers/.github/main/profile/assets/icons/routeline.png" width="56" alt="Routeline"><br><b>Routeline</b></a><br><sub>Madison buses, live</sub></td>
+    <td width="33%" align="center" valign="top"><a href="https://github.com/tinylevers/Kitbag"><img src="https://raw.githubusercontent.com/tinylevers/.github/main/profile/assets/icons/kitbag.png" width="56" alt="Kitbag"><br><b>Kitbag</b></a><br><sub>A student's day in one app</sub></td>
+    <td width="33%" align="center" valign="top"><a href="https://github.com/tinylevers/Mantissa"><img src="https://raw.githubusercontent.com/tinylevers/.github/main/profile/assets/icons/mantissa.png" width="56" alt="Mantissa"><br><b>Mantissa</b></a><br><sub>Exact maths, offline</sub></td>
   </tr>
   <tr>
-    <td width="33%" align="center" valign="top"><a href="https://github.com/kosuke-apps/NotchShelf"><img src="https://raw.githubusercontent.com/kosuke-apps/.github/main/profile/assets/icons/notchshelf.png" width="56" alt="NotchShelf"><br><b>NotchShelf</b></a><br><sub>Menu bar items behind the notch</sub></td>
-    <td width="33%" align="center" valign="top"><a href="https://github.com/kosuke-apps/Paddock"><img src="https://raw.githubusercontent.com/kosuke-apps/.github/main/profile/assets/icons/paddock.png" width="56" alt="Paddock"><br><b>Paddock</b></a><br><sub>Menu bar control for local Ollama</sub></td>
-    <td width="33%" align="center" valign="top"><a href="https://github.com/kosuke-apps/Tapdeck"><img src="https://raw.githubusercontent.com/kosuke-apps/.github/main/profile/assets/icons/tapdeck.png" width="56" alt="Tapdeck"><br><b>Tapdeck</b></a><br><sub>Audio routing and recording</sub></td>
+    <td width="33%" align="center" valign="top"><a href="https://github.com/tinylevers/NotchShelf"><img src="https://raw.githubusercontent.com/tinylevers/.github/main/profile/assets/icons/notchshelf.png" width="56" alt="NotchShelf"><br><b>NotchShelf</b></a><br><sub>Menu bar items behind the notch</sub></td>
+    <td width="33%" align="center" valign="top"><a href="https://github.com/tinylevers/Paddock"><img src="https://raw.githubusercontent.com/tinylevers/.github/main/profile/assets/icons/paddock.png" width="56" alt="Paddock"><br><b>Paddock</b></a><br><sub>Menu bar control for local Ollama</sub></td>
+    <td width="33%" align="center" valign="top"><a href="https://github.com/tinylevers/Tapdeck"><img src="https://raw.githubusercontent.com/tinylevers/.github/main/profile/assets/icons/tapdeck.png" width="56" alt="Tapdeck"><br><b>Tapdeck</b></a><br><sub>Audio routing and recording</sub></td>
   </tr>
 </table>
 <!-- apps:end -->
