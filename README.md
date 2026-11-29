@@ -52,7 +52,7 @@ Two open-source website templates that support multiple languages. Open a demo t
 
 <!-- apps-intro:start -->
 Small, single-purpose apps for iPhone and Mac. The organization is the main place for them: details, downloads,
-privacy notes and releases. Check [Kosuke Apps](https://github.com/tinylevers).
+privacy notes and releases. Check [Tiny Levers](https://github.com/tinylevers).
 <!-- apps-intro:end -->
 
 <!-- apps:start -->
