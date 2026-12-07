@@ -42,7 +42,8 @@ IGNORED_LANGUAGES = {"Roff", "Dockerfile", "Makefile", "HTML"}
 EXCLUDED_FROM_DAILY = {"kosuke-satake/kosuke-satake.github.io"}
 
 ROBOTICS = {"esp32-ros2-rover", "ros2_ws", "mujoco_ws", "go2-w_ws", "ros2_mac_workspace", "ros2_tutorial_ws"}
-WEB = {"keyastro", "scholar-static", "kosuke-satake.github.io"}
+# Sites, wherever they live. The apps organization's website is web work, not an app.
+WEB = {"keyastro", "scholar-static", "kosuke-satake.github.io", "tinylevers-website"}
 AREAS = ("Robotics", "Apps", "Web")  # stacking order, bottom to top
 
 # Written by hand: only tools that are visible in the repositories' own files.
@@ -135,12 +136,12 @@ def public_repos() -> list[dict]:
 
 def area_of(full_name: str) -> str | None:
     owner, name = full_name.split("/")
+    if name in WEB:
+        return "Web"
     if owner == APPS_ORG:
         return "Apps"
     if name in ROBOTICS:
         return "Robotics"
-    if name in WEB:
-        return "Web"
     return None
 
 

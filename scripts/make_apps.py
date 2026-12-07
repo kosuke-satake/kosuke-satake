@@ -96,10 +96,14 @@ def replace_block(text: str, start: str, end: str, body: str) -> str:
     return f"{head}{start}\n{body}\n{end}{tail}"
 
 
-def intro(display_name: str) -> str:
+def intro(display_name: str, description: str) -> str:
+    """The organization's own description, then where to find more. Both follow the organization's settings."""
+    first = description.strip() or "Apps for Mac and iPhone."
+    if not first.endswith("."):
+        first += "."
     return (
-        "Small, single-purpose apps for iPhone and Mac. The organization is the main place for them: details, downloads,\n"
-        f"privacy notes and releases. Check [{display_name}](https://github.com/{ORG})."
+        f"{first} The organization is the main place for them: details, downloads, privacy notes and releases.\n"
+        f"Check [{display_name}](https://github.com/{ORG})."
     )
 
 
@@ -128,12 +132,14 @@ def main() -> int:
         fail("every listed app is archived; leaving README.md as it is")
 
     try:
-        display_name = api(f"/orgs/{ORG}").get("name") or ORG
+        org = api(f"/orgs/{ORG}")
+        display_name = org.get("name") or ORG
+        description = org.get("description") or ""
     except urllib.error.HTTPError as error:
         fail(f"the organization {ORG} answers {error.code}")
     text = README.read_text(encoding="utf-8")
     updated = replace_block(text, START, END, grid(cells))
-    updated = replace_block(updated, INTRO_START, INTRO_END, intro(display_name))
+    updated = replace_block(updated, INTRO_START, INTRO_END, intro(display_name, description))
     if updated == text:
         print("make_apps: README.md is already current")
     else:
